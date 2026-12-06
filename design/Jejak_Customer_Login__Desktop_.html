@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jejak — Customer Sign In (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ef521b9b20bcf7c9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0D9488',
+        'success': '#006A61',
+        'warning': '#A23F13',
+        'light-primary': '#00288E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E40AF',
+        'light-on-primary-container': '#A8B8FF',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#86F2E4',
+        'light-on-secondary-container': '#006F66',
+        'light-tertiary': '#611E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#872D00',
+        'light-on-tertiary-container': '#FFA583',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F4',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#FBF9F4',
+        'light-surface-dim': '#DBDAD5',
+        'light-surface-bright': '#FBF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EE',
+        'light-surface-container': '#F0EEE9',
+        'light-surface-container-high': '#EAE8E3',
+        'light-surface-container-highest': '#E4E2DD',
+        'light-on-surface': '#1B1C19',
+        'light-surface-variant': '#E1E1F2',
+        'light-on-surface-variant': '#444653',
+        'light-outline': '#757684',
+        'light-outline-variant': '#C4C5D5',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F1EC',
+        'light-inverse-primary': '#B8C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B8C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#1E40AF',
+        'dark-on-primary-container': '#A8B8FF',
+        'dark-secondary': '#6BD8CB',
+        'dark-on-secondary': '#003732',
+        'dark-secondary-container': '#29A195',
+        'dark-on-secondary-container': '#001D1A',
+        'dark-tertiary': '#FFB59A',
+        'dark-on-tertiary': '#5A1B00',
+        'dark-tertiary-container': '#872D00',
+        'dark-on-tertiary-container': '#FFA583',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E4E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#393936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1B1C19',
+        'dark-surface-container': '#1F201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E4E2DD',
+        'dark-surface-variant': '#444653',
+        'dark-on-surface-variant': '#C4C5D5',
+        'dark-outline': '#8E909F',
+        'dark-outline-variant': '#444653',
+        'dark-inverse-surface': '#E4E2DD',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#3755C3',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Outfit"', 'sans-serif'],
+        'label': ['"Outfit"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;family=Outfit:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+  <div class="relative min-h-screen flex flex-col justify-between overflow-x-hidden">
+    <!-- Subtle daylight atmospheric refraction layer for glassmorphism -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-light-primary/15 blur-3xl"></div>
+      <div class="absolute top-1/2 -right-24 w-96 h-96 rounded-full bg-light-secondary/15 blur-3xl"></div>
+      <div class="absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-light-surface-variant/60 blur-3xl"></div>
+    </div>
+
+    <!-- Minimal Auth Header (No app nav) -->
+    <header class="w-full max-w-5xl mx-auto px-gutter-lg py-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">route</span>
+        </div>
+        <div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Jejak</span>
+          <p data-i18n="brandTag" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Traceable Banking · Malaysia</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <!-- COMPONENT: chip-with-icon -->
+        <button id="lang-toggle" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest/80 backdrop-blur-md border border-light-outline-variant/60 text-light-on-surface hover:bg-light-surface-container-lowest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">translate</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">EN / BM</span>
+        </button>
+
+        <!-- COMPONENT: button-destructive -->
+        <button id="open-killswitch" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-light-error text-light-on-error shadow-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error transition-colors duration-state-change ease-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">shield_lock</span>
+          <span data-i18n="killswitch" data-design-text-token="label-lg" class="font-label text-label-lg">Kill-Switch (997)</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Centered Frosted Glass Auth Card -->
+    <main class="flex-1 flex items-center justify-center px-gutter-lg py-gutter-md">
+      <article class="w-full max-w-md p-gutter-xl rounded-lg bg-light-surface-container-lowest/75 backdrop-blur-2xl border border-light-outline-variant/50 shadow-lg flex flex-col gap-gutter-lg">
+        <header class="flex flex-col gap-1">
+          <h1 data-i18n="title" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Sign in to Jejak</h1>
+          <p data-i18n="subtitle" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Track every ringgit across your Pockets, DuitNow QR, and linked accounts.</p>
+        </header>
+
+        <!-- Malaysian Banking Anti-Phishing Security Phrase Confirmation -->
+        <div class="p-3 rounded-md bg-light-secondary-container/60 border border-light-secondary/20 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="material-symbols-outlined text-title-md text-light-on-secondary-container shrink-0" aria-hidden="true">verified_user</span>
+            <div class="min-w-0">
+              <span data-i18n="phraseLabel" data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-secondary-container">Your Security Phrase</span>
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-secondary-container">Pandan Hijau 26</p>
+            </div>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-light-surface-container-lowest/80 text-light-on-secondary-container shrink-0">RMiT Verified</span>
+        </div>
+
+        <form id="login-form" class="flex flex-col gap-gutter-md" onsubmit="return false;">
+          <div class="flex flex-col gap-1.5">
+            <label for="jejak-id" data-i18n="idLabel" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Jejak ID or Mobile Number</label>
+            <input id="jejak-id" type="text" value="aisyah.ahmad@jejak.my" placeholder="e.g. +60 12-345 6789" class="w-full px-4 py-2.5 rounded-md bg-light-surface-container-low/80 border border-light-outline-variant/60 text-body-lg text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:ring-2 focus:ring-light-primary">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <label for="jejak-password" data-i18n="pwLabel" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Password</label>
+              <a href="#forgot" data-i18n="forgot" data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary hover:underline">Forgot password?</a>
+            </div>
+            <div class="relative">
+              <input id="jejak-password" type="password" value="••••••••••••" class="w-full pl-4 pr-11 py-2.5 rounded-md bg-light-surface-container-low/80 border border-light-outline-variant/60 text-body-lg text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-primary">
+              <button id="toggle-pw" type="button" aria-label="Show password" class="absolute right-3 top-1/2 -translate-y-1/2 text-light-on-surface-variant hover:text-light-on-surface">
+                <span id="pw-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-light-primary text-light-on-primary shadow-sm hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change">
+            <span data-i18n="signInBtn" data-design-text-token="label-lg" class="font-label text-label-lg">Sign in with SecureApprove</span>
+          </button>
+
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-light-surface-container-lowest/75 backdrop-blur-md border border-light-outline-variant/60 text-light-on-surface hover:bg-light-surface-container-lowest transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">fingerprint</span>
+            <span data-i18n="biometricBtn" data-design-text-token="label-lg" class="font-label text-label-lg">Use Passkey / Biometric</span>
+          </button>
+        </form>
+
+        <footer class="pt-gutter-sm border-t border-light-outline-variant/40 flex items-center justify-between text-light-on-surface-variant">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">New to Jejak?</span>
+          <a href="#register" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary hover:underline">Open an Account (e-KYC)</a>
+        </footer>
+      </article>
+    </main>
+
+    <footer class="w-full max-w-5xl mx-auto px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-2 text-light-on-surface-variant">
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">Licensed under FSA / IFSA Malaysia · Data hosted in Malaysia</span>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm">NSRC Scam Hotline: 997</span>
+    </footer>
+
+    <!-- 997 Kill-Switch Alert Modal -->
+    <dialog id="killswitch-modal" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="killswitch-title" class="w-full max-w-md rounded-md bg-light-surface-container-lowest/95 backdrop-blur-2xl border border-light-error/30 p-gutter-lg shadow-xl text-light-on-surface backdrop:bg-light-scrim/50">
+      <h2 id="killswitch-title" data-design-text-token="title-md" class="font-title text-title-md text-light-error mb-2">Activate Kill-Switch (997)?</h2>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface mb-4">This immediately freezes outgoing DuitNow transfers and opens a 997 NSRC case before you sign in.</p>
+      <div class="flex justify-end gap-3">
+        <button id="cancel-killswitch" type="button" class="px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+        </button>
+        <button id="confirm-killswitch" type="button" class="px-4 py-2 rounded-full bg-light-error text-light-on-error">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Freeze Now</span>
+        </button>
+      </div>
+    </dialog>
+  </div>
+
+  <script>
+    (function () {
+      var lang = 'en';
+      var i18n = {
+        en: {
+          brandTag: 'Traceable Banking · Malaysia',
+          killswitch: 'Kill-Switch (997)',
+          title: 'Sign in to Jejak',
+          subtitle: 'Track every ringgit across your Pockets, DuitNow QR, and linked accounts.',
+          phraseLabel: 'Your Security Phrase',
+          idLabel: 'Jejak ID or Mobile Number',
+          pwLabel: 'Password',
+          forgot: 'Forgot password?',
+          signInBtn: 'Sign in with SecureApprove',
+          biometricBtn: 'Use Passkey / Biometric'
+        },
+        bm: {
+          brandTag: 'Perbankan Boleh Jejak · Malaysia',
+          killswitch: 'Sekat Segera (997)',
+          title: 'Log Masuk ke Jejak',
+          subtitle: 'Jejaki setiap ringgit dalam Poket, DuitNow QR, dan akaun terpaut anda.',
+          phraseLabel: 'Frasa Keselamatan Anda',
+          idLabel: 'ID Jejak atau Nombor Telefon',
+          pwLabel: 'Kata Laluan',
+          forgot: 'Lupa kata laluan?',
+          signInBtn: 'Log Masuk dengan SecureApprove',
+          biometricBtn: 'Guna Passkey / Biometrik'
+        }
+      };
+
+      var langBtn = document.getElementById('lang-toggle');
+      if (langBtn) {
+        langBtn.addEventListener('click', function () {
+          lang = lang === 'en' ? 'bm' : 'en';
+          document.querySelectorAll('[data-i18n]').forEach(function (el) {
+            var key = el.getAttribute('data-i18n');
+            if (i18n[lang][key]) el.textContent = i18n[lang][key];
+          });
+        });
+      }
+
+      var pwInput = document.getElementById('jejak-password');
+      var togglePw = document.getElementById('toggle-pw');
+      var pwIcon = document.getElementById('pw-icon');
+      if (togglePw && pwInput && pwIcon) {
+        togglePw.addEventListener('click', function () {
+          var isHidden = pwInput.type === 'password';
+          pwInput.type = isHidden ? 'text' : 'password';
+          pwIcon.textContent = isHidden ? 'visibility_off' : 'visibility';
+        });
+      }
+
+      var ksModal = document.getElementById('killswitch-modal');
+      var openKs = document.getElementById('open-killswitch');
+      if (openKs && ksModal) openKs.addEventListener('click', function () { ksModal.showModal(); });
+      ['cancel-killswitch', 'confirm-killswitch'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && ksModal) el.addEventListener('click', function () { ksModal.close(); });
+      });
+    })();
+  </script>
+
+
+</body></html>

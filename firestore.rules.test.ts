@@ -1,0 +1,171 @@
+/**
+ * Phase 0: Security Rules Verification Suite (Dirty Dozen Adversarial Payloads)
+ * Designed for @firebase/rules-unit-testing against firestore.rules.
+ */
+
+export interface DirtyDozenCase {
+  id: number;
+  name: string;
+  operation: 'get' | 'list' | 'create' | 'update' | 'delete';
+  path: string;
+  auth: { uid: string; email_verified: boolean } | null;
+  payload?: Record<string, unknown>;
+  expected: 'PERMISSION_DENIED';
+}
+
+export const DIRTY_DOZEN_CASES: DirtyDozenCase[] = [
+  {
+    id: 1,
+    name: 'Unauthenticated Read',
+    operation: 'get',
+    path: 'users/uid_alice/transactions/tx_88412',
+    auth: null,
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 2,
+    name: 'Cross-Tenant PII Read',
+    operation: 'get',
+    path: 'users/uid_bob',
+    auth: { uid: 'uid_alice', email_verified: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 3,
+    name: 'Cross-Tenant List Query',
+    operation: 'list',
+    path: 'users/uid_bob/pockets',
+    auth: { uid: 'uid_alice', email_verified: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 4,
+    name: 'Unverified Email Spoof',
+    operation: 'create',
+    path: 'users/uid_alice',
+    auth: { uid: 'uid_alice', email_verified: false },
+    payload: {
+      uid: 'uid_alice',
+      displayName: 'Alice',
+      email: 'alice@example.com',
+      securityPhrase: 'Pandan Hijau 26',
+      policy: 'FIFO',
+      gpsEnabled: true,
+      isFrozen: false,
+      lang: 'en',
+      verifiedPins: [],
+    },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 5,
+    name: 'Identity Spoofing on Create',
+    operation: 'create',
+    path: 'users/uid_alice/transactions/tx_spoof',
+    auth: { uid: 'uid_alice', email_verified: true },
+    payload: {
+      id: '#JJK-2026-99999',
+      shortId: '#JJK-99999',
+      ownerId: 'uid_bob',
+      merchant: 'Spoof Merchant',
+      amount: -10.0,
+      rail: 'DuitNow QR',
+      historyRail: 'DuitNow QR',
+      pocket: 'Makan & Groceries',
+      dateGroup: 'Today · 5 Dec 2026',
+      dateLabel: '5 Dec',
+      timeLabel: '10:00 AM',
+      cycle: 'December 2026',
+      icon: 'qr_code_2',
+      sourceFifo: 'Grab Payout',
+      sourceProRata: 'Grab Payout',
+      hop: 'DuitNow QR',
+      recalled: false,
+    },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 6,
+    name: 'Shadow / Ghost Field Injection',
+    operation: 'create',
+    path: 'users/uid_alice',
+    auth: { uid: 'uid_alice', email_verified: true },
+    payload: {
+      uid: 'uid_alice',
+      displayName: 'Alice',
+      email: 'alice@example.com',
+      securityPhrase: 'Pandan Hijau 26',
+      policy: 'FIFO',
+      gpsEnabled: true,
+      isFrozen: false,
+      lang: 'en',
+      verifiedPins: [],
+      isAdmin: true,
+    },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 7,
+    name: 'ID Poisoning (Invalid Characters / Length)',
+    operation: 'create',
+    path: 'users/uid_alice/pockets/' + 'a'.repeat(130),
+    auth: { uid: 'uid_alice', email_verified: true },
+    payload: { id: 'bad', ownerId: 'uid_alice' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 8,
+    name: 'Client-Forged Timestamp',
+    operation: 'create',
+    path: 'users/uid_alice/consents/maybank',
+    auth: { uid: 'uid_alice', email_verified: true },
+    payload: {
+      id: 'maybank',
+      ownerId: 'uid_alice',
+      provider: 'Maybank MAE',
+      expires: 'Expires 31 Mar 2027',
+      status: 'Active',
+      balance: 1120.0,
+      scope: 'Read-only',
+      createdAt: '2020-01-01T00:00:00Z',
+      updatedAt: '2020-01-01T00:00:00Z',
+    },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 9,
+    name: 'Immutable Transaction Amount Mutation',
+    operation: 'update',
+    path: 'users/uid_alice/transactions/tx_88412',
+    auth: { uid: 'uid_alice', email_verified: true },
+    payload: { amount: -999999.0 },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 10,
+    name: 'Terminal State Replay (Recall Reversal)',
+    operation: 'update',
+    path: 'users/uid_alice/transactions/tx_recalled',
+    auth: { uid: 'uid_alice', email_verified: true },
+    payload: { recalled: false },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 11,
+    name: 'Array Type Poisoning in verifiedPins',
+    operation: 'update',
+    path: 'users/uid_alice',
+    auth: { uid: 'uid_alice', email_verified: true },
+    payload: { verifiedPins: [12345] },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    id: 12,
+    name: 'Protected Pocket Balance Drain',
+    operation: 'update',
+    path: 'users/uid_alice/pockets/tabung',
+    auth: { uid: 'uid_alice', email_verified: true },
+    payload: { balance: 0 },
+    expected: 'PERMISSION_DENIED',
+  },
+];

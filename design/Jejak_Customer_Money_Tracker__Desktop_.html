@@ -1,0 +1,666 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jejak — Customer Money Tracker (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ef521b9b20bcf7c9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0D9488',
+        'success': '#006A61',
+        'warning': '#A23F13',
+        'light-primary': '#00288E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E40AF',
+        'light-on-primary-container': '#A8B8FF',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#86F2E4',
+        'light-on-secondary-container': '#006F66',
+        'light-tertiary': '#611E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#872D00',
+        'light-on-tertiary-container': '#FFA583',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F4',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#FBF9F4',
+        'light-surface-dim': '#DBDAD5',
+        'light-surface-bright': '#FBF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EE',
+        'light-surface-container': '#F0EEE9',
+        'light-surface-container-high': '#EAE8E3',
+        'light-surface-container-highest': '#E4E2DD',
+        'light-on-surface': '#1B1C19',
+        'light-surface-variant': '#E1E1F2',
+        'light-on-surface-variant': '#444653',
+        'light-outline': '#757684',
+        'light-outline-variant': '#C4C5D5',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F1EC',
+        'light-inverse-primary': '#B8C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B8C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#1E40AF',
+        'dark-on-primary-container': '#A8B8FF',
+        'dark-secondary': '#6BD8CB',
+        'dark-on-secondary': '#003732',
+        'dark-secondary-container': '#29A195',
+        'dark-on-secondary-container': '#001D1A',
+        'dark-tertiary': '#FFB59A',
+        'dark-on-tertiary': '#5A1B00',
+        'dark-tertiary-container': '#872D00',
+        'dark-on-tertiary-container': '#FFA583',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E4E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#393936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1B1C19',
+        'dark-surface-container': '#1F201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E4E2DD',
+        'dark-surface-variant': '#444653',
+        'dark-on-surface-variant': '#C4C5D5',
+        'dark-outline': '#8E909F',
+        'dark-outline-variant': '#444653',
+        'dark-inverse-surface': '#E4E2DD',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#3755C3',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Outfit"', 'sans-serif'],
+        'label': ['"Outfit"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;family=Outfit:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+  <div class="relative min-h-screen overflow-x-hidden">
+    <!-- Subtle daylight atmospheric refraction layer for glassmorphism -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-light-primary/10 blur-3xl"></div>
+      <div class="absolute top-1/3 -right-24 w-96 h-96 rounded-full bg-light-secondary/10 blur-3xl"></div>
+      <div class="absolute bottom-0 left-1/3 w-80 h-80 rounded-full bg-light-surface-variant/60 blur-3xl"></div>
+    </div>
+
+    <!-- Sticky Frosted Glass Header -->
+    <header class="sticky top-0 z-30 bg-light-surface/80 backdrop-blur-2xl border-b border-light-outline-variant/50">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-3 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">route</span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Jejak</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container">MYR · Ledger Verified</span>
+            </div>
+            <p data-i18n="subtitle" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Every ringgit traced · Aisyah Binti Ahmad</p>
+          </div>
+        </div>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-1 p-1 rounded-full bg-light-surface-container-low/80 backdrop-blur-md border border-light-outline-variant/40">
+          <a href="#overview" data-design-text-token="label-lg" class="font-label text-label-lg px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary">Money Flow</a>
+          <a href="#pockets" data-design-text-token="label-lg" class="font-label text-label-lg px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface">Pockets</a>
+          <a href="#consents" data-design-text-token="label-lg" class="font-label text-label-lg px-4 py-1.5 rounded-full text-light-on-surface-variant hover:text-light-on-surface">Open Finance</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <!-- COMPONENT: chip-with-icon -->
+          <button id="lang-toggle" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest/80 backdrop-blur-md border border-light-outline-variant/60 text-light-on-surface hover:bg-light-surface-container-lowest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined text-body-md text-light-secondary" aria-hidden="true">translate</span>
+            <span id="lang-label" data-design-text-token="label-sm" class="font-label text-label-sm">EN / BM</span>
+          </button>
+
+          <!-- COMPONENT: button-destructive -->
+          <button id="open-killswitch" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-light-error text-light-on-error shadow-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error transition-colors duration-state-change ease-state-change shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shield_lock</span>
+            <span data-i18n="killswitch" data-design-text-token="label-lg" class="font-label text-label-lg">Kill-Switch (997)</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Top Row: Split Balance + Quick-Trace Search -->
+      <section id="overview" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+        <!-- Balance & Net Flow Glass Card -->
+        <!-- COMPONENT: card-elevated -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-7 p-gutter-lg rounded-md bg-light-surface-container-lowest/75 backdrop-blur-xl border border-light-outline-variant/50 shadow-sm flex flex-col justify-between gap-gutter-md">
+          <header class="flex flex-wrap items-start justify-between gap-gutter-sm">
+            <div>
+              <p data-i18n="balanceLabel" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant">Total Traceable Balance (Jejak + Linked)</p>
+              <h1 data-design-text-token="display-lg" class="font-headline text-display-lg text-light-on-surface tabular-nums mt-1">RM 4,820.50</h1>
+            </div>
+            <div class="flex items-center gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container tabular-nums">+RM 3,240.00 in</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant tabular-nums">-RM 1,638.20 out</span>
+            </div>
+          </header>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm pt-gutter-md border-t border-light-outline-variant/40">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Jejak Main &amp; Pockets</span>
+              <p data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">RM 3,488.20</p>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Maybank MAE (Linked)</span>
+              <p data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">RM 1,120.00</p>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">TnG eWallet (Linked)</span>
+              <p data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">RM 212.30</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Quick-Trace Search & Policy Switcher Card -->
+        <article class="lg:col-span-5 p-gutter-lg rounded-md bg-light-surface-container-lowest/75 backdrop-blur-xl border border-light-outline-variant/50 shadow-sm flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-2">
+              <h2 data-i18n="quickTraceTitle" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Where did my money go?</h2>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-secondary">≤ 3 taps to proof</span>
+            </div>
+            <div class="relative">
+              <span class="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+              <input id="trace-search" type="search" placeholder="Search merchant, DuitNow ref, or pocket..." aria-label="Search merchant, DuitNow reference, or pocket" class="w-full pl-10 pr-4 py-2.5 rounded-full bg-light-surface-container-low/80 border border-light-outline-variant/60 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:outline-none focus:ring-2 focus:ring-light-primary">
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/40">
+            <div class="flex items-center gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Tracing policy:</span>
+              <button id="policy-fifo" type="button" aria-pressed="true" class="policy-btn px-3 py-1 rounded-full bg-light-primary text-light-on-primary text-label-sm font-label transition-colors duration-state-change" data-policy="FIFO">FIFO</button>
+              <button id="policy-prorata" type="button" aria-pressed="false" class="policy-btn px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface text-label-sm font-label transition-colors duration-state-change" data-policy="Pro-rata">Pro-rata</button>
+            </div>
+            <!-- COMPONENT: button-with-icon -->
+            <button id="scan-qr-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-full bg-light-secondary text-light-on-secondary shadow-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary transition-colors duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_scanner</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">DuitNow QR</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Middle Row: Money Flow Graph (Income -> Pockets -> Spend) + Pocket Allocation Grid -->
+      <section id="pockets" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+        <!-- 3-Stage Money Flow Lineage Ribbon -->
+        <article class="lg:col-span-5 p-gutter-lg rounded-md bg-light-surface-container-lowest/75 backdrop-blur-xl border border-light-outline-variant/50 shadow-sm flex flex-col justify-between gap-gutter-md">
+          <header class="flex items-center justify-between gap-2">
+            <div>
+              <h2 data-i18n="flowTitle" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Money Flow Graph</h2>
+              <p id="policy-caption" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Dec 2026 Payday Cycle · FIFO Policy v1.2</p>
+            </div>
+            <span class="material-symbols-outlined text-light-primary" aria-hidden="true">hub</span>
+          </header>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <!-- Stage 1: Inflows -->
+            <div class="p-3 rounded-md bg-light-surface-container-low/80 border border-light-outline-variant/40 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">south_west</span>
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">1. Verified Inflows</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Grab Rider, Lalamove, Family</p>
+                </div>
+              </div>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-secondary tabular-nums">RM 3,240.00</span>
+            </div>
+
+            <div class="flex justify-center text-light-on-surface-variant" aria-hidden="true">
+              <span class="material-symbols-outlined text-title-md">arrow_downward</span>
+            </div>
+
+            <!-- Stage 2: Pockets -->
+            <div class="p-3 rounded-md bg-light-surface-container-low/80 border border-light-outline-variant/40 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-light-primary" aria-hidden="true">workspaces</span>
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">2. Routed to 4 Pockets</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Auto-split on payday</p>
+                </div>
+              </div>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-primary tabular-nums">RM 3,240.00</span>
+            </div>
+
+            <div class="flex justify-center text-light-on-surface-variant" aria-hidden="true">
+              <span class="material-symbols-outlined text-title-md">arrow_downward</span>
+            </div>
+
+            <!-- Stage 3: Outflows -->
+            <div class="p-3 rounded-md bg-light-surface-container-low/80 border border-light-outline-variant/40 flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-light-tertiary" aria-hidden="true">north_east</span>
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">3. Enriched Spend</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">18 DuitNow QR &amp; e-wallet hops</p>
+                </div>
+              </div>
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">RM 1,638.20</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Pocket Allocation Grid (4 Interactive Pockets) -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md items-stretch">
+          <!-- Pocket 1 -->
+          <button type="button" data-pocket="Petrol &amp; Rider Ops" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="pocket-card text-left p-gutter-md rounded-md bg-light-surface-container-lowest/75 backdrop-blur-xl border border-light-outline-variant/50 shadow-sm hover:bg-light-surface-container-lowest hover:border-light-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between w-full">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Petrol &amp; Rider Ops</span>
+              <span class="material-symbols-outlined text-light-primary" aria-hidden="true">two_wheeler</span>
+            </div>
+            <div>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">RM 412.80</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">68% of RM 600 budget</p>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+              <div class="h-full w-2/3 rounded-full bg-light-primary"></div>
+            </div>
+          </button>
+
+          <!-- Pocket 2 -->
+          <button type="button" data-pocket="Makan &amp; Groceries" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="pocket-card text-left p-gutter-md rounded-md bg-light-surface-container-lowest/75 backdrop-blur-xl border border-light-outline-variant/50 shadow-sm hover:bg-light-surface-container-lowest hover:border-light-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between w-full">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Makan &amp; Groceries</span>
+              <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">restaurant</span>
+            </div>
+            <div>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">RM 585.40</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">78% of RM 750 budget</p>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+              <div class="h-full w-3/4 rounded-full bg-light-secondary"></div>
+            </div>
+          </button>
+
+          <!-- Pocket 3 -->
+          <button type="button" data-pocket="Tabung Kecemasan" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="pocket-card text-left p-gutter-md rounded-md bg-light-surface-container-lowest/75 backdrop-blur-xl border border-light-outline-variant/50 shadow-sm hover:bg-light-surface-container-lowest hover:border-light-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between w-full">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Tabung Kecemasan</span>
+              <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">savings</span>
+            </div>
+            <div>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">RM 1,850.00</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Protected · 0 outflows</p>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+              <div class="h-full w-full rounded-full bg-light-secondary"></div>
+            </div>
+          </button>
+
+          <!-- Pocket 4 -->
+          <button type="button" data-pocket="Family &amp; Bills" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="pocket-card text-left p-gutter-md rounded-md bg-light-surface-container-lowest/75 backdrop-blur-xl border border-light-outline-variant/50 shadow-sm hover:bg-light-surface-container-lowest hover:border-light-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between w-full">
+              <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Family &amp; Bills</span>
+              <span class="material-symbols-outlined text-light-tertiary" aria-hidden="true">home</span>
+            </div>
+            <div>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">RM 640.00</p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">80% of RM 800 budget</p>
+            </div>
+            <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+              <div class="h-full w-4/5 rounded-full bg-light-tertiary"></div>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Bottom Row: Expandable Merchant Lineage Feed + Open Finance Consents -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-start">
+        <!-- Enriched DuitNow Ledger Feed -->
+        <article class="lg:col-span-8 p-gutter-lg rounded-md bg-light-surface-container-lowest/75 backdrop-blur-xl border border-light-outline-variant/50 shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 data-i18n="feedTitle" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Enriched DuitNow Ledger</h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Tap any movement to inspect its ledger ID, tracing policy, or start a recall.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-filter="all" aria-pressed="true" class="rail-chip px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary text-label-sm font-label">All</button>
+              <button type="button" data-filter="DuitNow QR" aria-pressed="false" class="rail-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface text-label-sm font-label">DuitNow QR</button>
+              <button type="button" data-filter="E-Wallet" aria-pressed="false" class="rail-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface text-label-sm font-label">E-Wallet</button>
+              <button type="button" data-filter="Payout" aria-pressed="false" class="rail-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface text-label-sm font-label">Rider Payout</button>
+            </div>
+          </header>
+
+          <div id="ledger-list" class="flex flex-col divide-y divide-light-outline-variant/40">
+            <!-- Row 1 -->
+            <button type="button" data-rail="DuitNow QR" data-pocket="Petrol &amp; Rider Ops" data-tx-id="#JJK-2026-88412" data-merchant="Petronas Mesra Subang" data-amount="-RM 28.50" data-source="Grab Driver Payout (2 Dec)" data-hop="DuitNow QR · RPP-904122 (Settled)" class="tx-row w-full py-3.5 px-2 rounded-sm hover:bg-light-surface-container-low/70 flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-full bg-light-surface-variant flex items-center justify-center text-light-primary shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_gas_station</span>
+                </div>
+                <div class="min-w-0">
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Petronas Mesra Subang</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Petrol &amp; Rider Ops · DuitNow QR · 5 Dec, 09:42 AM</p>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <p data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">-RM 28.50</p>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant">#JJK-88412</span>
+              </div>
+            </button>
+
+            <!-- Row 2 -->
+            <button type="button" data-rail="Payout" data-pocket="All" data-tx-id="#JJK-2026-88390" data-merchant="Grab Driver Weekly Payout" data-amount="+RM 1,420.00" data-source="External: GrabPay Malaysia (First Hop)" data-hop="DuitNow Transfer · RPP-899410 (Verified)" class="tx-row w-full py-3.5 px-2 rounded-sm hover:bg-light-surface-container-low/70 flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-full bg-light-secondary-container flex items-center justify-center text-light-on-secondary-container shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+                </div>
+                <div class="min-w-0">
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Grab Driver Weekly Payout</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Auto-split to 4 Pockets · 4 Dec, 06:15 PM</p>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <p data-design-text-token="title-md" class="font-headline text-title-md text-light-secondary tabular-nums">+RM 1,420.00</p>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant">#JJK-88390</span>
+              </div>
+            </button>
+
+            <!-- Row 3 -->
+            <button type="button" data-rail="DuitNow QR" data-pocket="Makan &amp; Groceries" data-tx-id="#JJK-2026-88354" data-merchant="Restoran Nasi Kandar Pelita" data-amount="-RM 18.90" data-source="Makan &amp; Groceries Pocket" data-hop="DuitNow QR · RPP-891102 (Settled)" class="tx-row w-full py-3.5 px-2 rounded-sm hover:bg-light-surface-container-low/70 flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-full bg-light-surface-variant flex items-center justify-center text-light-primary shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant</span>
+                </div>
+                <div class="min-w-0">
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Restoran Nasi Kandar Pelita</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Makan &amp; Groceries · DuitNow QR · 4 Dec, 01:20 PM</p>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <p data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">-RM 18.90</p>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant">#JJK-88354</span>
+              </div>
+            </button>
+
+            <!-- Row 4 -->
+            <button type="button" data-rail="E-Wallet" data-pocket="Family &amp; Bills" data-tx-id="#JJK-2026-88301" data-merchant="Transfer to Encik Ahmad (Father)" data-amount="-RM 350.00" data-source="Family &amp; Bills Pocket" data-hop="DuitNow Instant · Maybank 1140****8821 (First External Hop)" class="tx-row w-full py-3.5 px-2 rounded-sm hover:bg-light-surface-container-low/70 flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-full bg-light-surface-variant flex items-center justify-center text-light-primary shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+                </div>
+                <div class="min-w-0">
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Transfer to Encik Ahmad (Father)</p>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Family &amp; Bills · DuitNow Instant · 3 Dec, 08:05 PM</p>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <p data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">-RM 350.00</p>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant">#JJK-88301</span>
+              </div>
+            </button>
+          </div>
+        </article>
+
+        <!-- Open Finance Consent & 997 Safety Card -->
+        <aside id="consents" class="lg:col-span-4 flex flex-col gap-gutter-md">
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-gutter-lg rounded-md bg-light-surface-container-lowest/75 backdrop-blur-xl border border-light-outline-variant/50 shadow-sm flex flex-col gap-gutter-md">
+            <header class="flex items-start justify-between gap-2">
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Open Finance Consents</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">BNM Open Finance · Read-only</p>
+              </div>
+              <span class="material-symbols-outlined text-light-secondary" aria-hidden="true">verified_user</span>
+            </header>
+            <div class="flex flex-col gap-2">
+              <div class="p-3 rounded-sm bg-light-surface-container-low/80 flex items-center justify-between">
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Maybank MAE</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Expires 31 Mar 2027</p>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container">Active</span>
+              </div>
+              <div class="p-3 rounded-sm bg-light-surface-container-low/80 flex items-center justify-between">
+                <div>
+                  <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Touch &#39;n Go eWallet</p>
+                  <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Expires 31 Mar 2027</p>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container">Active</span>
+              </div>
+            </div>
+            <footer class="flex items-center justify-end gap-2 pt-2 border-t border-light-outline-variant/40">
+              <button type="button" class="px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Manage Consents</span>
+              </button>
+            </footer>
+          </article>
+        </aside>
+      </section>
+    </main>
+
+    <!-- Transaction Lineage Trace Modal -->
+    <!-- COMPONENT: modal-standard -->
+    <dialog id="trace-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="trace-modal-title" aria-describedby="trace-modal-desc" class="w-full max-w-lg rounded-md bg-light-surface-container-lowest/95 backdrop-blur-2xl border border-light-outline-variant/60 p-gutter-lg shadow-xl text-light-on-surface backdrop:bg-light-scrim/40 backdrop:backdrop-blur-sm">
+      <header class="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <h2 id="trace-modal-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Ringgit Lineage Trace</h2>
+          <p id="trace-modal-desc" data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant">#JJK-2026-88412 · FIFO Policy v1.2</p>
+        </div>
+        <button id="close-trace-modal" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+      <div class="flex flex-col gap-3 py-2">
+        <div class="p-3 rounded-sm bg-light-surface-container-low">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Merchant &amp; Amount</span>
+          <p id="trace-merchant" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tabular-nums">Petronas Mesra Subang · -RM 28.50</p>
+        </div>
+        <div class="p-3 rounded-sm bg-light-surface-container-low">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Source Funding Lineage</span>
+          <p id="trace-source" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Grab Driver Payout (2 Dec)</p>
+        </div>
+        <div class="p-3 rounded-sm bg-light-surface-container-low">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Rail &amp; Visibility Boundary</span>
+          <p id="trace-hop" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">DuitNow QR · RPP-904122 (Settled)</p>
+        </div>
+      </div>
+      <footer class="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-light-outline-variant/40">
+        <button id="close-trace-footer" type="button" class="px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Close</span>
+        </button>
+        <button type="button" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary hover:bg-light-primary-container">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Recall Transfer</span>
+        </button>
+      </footer>
+    </dialog>
+
+    <!-- 997 Kill-Switch Alert Modal -->
+    <!-- COMPONENT: modal-alert -->
+    <dialog id="killswitch-modal" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="killswitch-title" aria-describedby="killswitch-body" class="w-full max-w-md rounded-md bg-light-surface-container-lowest/95 backdrop-blur-2xl border border-light-error/30 p-gutter-lg shadow-xl text-light-on-surface backdrop:bg-light-scrim/50 backdrop:backdrop-blur-sm">
+      <header class="mb-3">
+        <h2 id="killswitch-title" data-design-text-token="title-md" class="font-title text-title-md text-light-error">Activate Kill-Switch (997)?</h2>
+      </header>
+      <div id="killswitch-body">
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">This immediately freezes outgoing DuitNow transfers, places holds on identifiable downstream hops, and opens a 997 NSRC case within 15 minutes.</p>
+      </div>
+      <footer class="flex items-center justify-end gap-3 mt-6">
+        <button id="cancel-killswitch" type="button" class="px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface hover:bg-light-surface-container">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+        </button>
+        <button id="confirm-killswitch" type="button" class="px-4 py-2 rounded-full bg-light-error text-light-on-error hover:opacity-90">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Freeze Now</span>
+        </button>
+      </footer>
+    </dialog>
+  </div>
+
+  <script>
+    (function () {
+      var policy = 'FIFO';
+      var lang = 'en';
+      var i18n = {
+        en: {
+          subtitle: 'Every ringgit traced · Aisyah Binti Ahmad',
+          killswitch: 'Kill-Switch (997)',
+          balanceLabel: 'Total Traceable Balance (Jejak + Linked)',
+          quickTraceTitle: 'Where did my money go?',
+          flowTitle: 'Money Flow Graph',
+          feedTitle: 'Enriched DuitNow Ledger'
+        },
+        bm: {
+          subtitle: 'Setiap ringgit dijejaki · Aisyah Binti Ahmad',
+          killswitch: 'Sekat Segera (997)',
+          balanceLabel: 'Jumlah Baki Dijejaki (Jejak + Pautan)',
+          quickTraceTitle: 'Ke mana perginya duit saya?',
+          flowTitle: 'Graf Aliran Duit',
+          feedTitle: 'Lejar DuitNow Diperkaya'
+        }
+      };
+
+      var langBtn = document.getElementById('lang-toggle');
+      if (langBtn) {
+        langBtn.addEventListener('click', function () {
+          lang = lang === 'en' ? 'bm' : 'en';
+          document.querySelectorAll('[data-i18n]').forEach(function (el) {
+            var key = el.getAttribute('data-i18n');
+            if (i18n[lang][key]) el.textContent = i18n[lang][key];
+          });
+        });
+      }
+
+      document.querySelectorAll('.policy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          policy = btn.getAttribute('data-policy');
+          document.querySelectorAll('.policy-btn').forEach(function (b) {
+            var active = b === btn;
+            b.setAttribute('aria-pressed', active ? 'true' : 'false');
+            b.className = active
+              ? 'policy-btn px-3 py-1 rounded-full bg-light-primary text-light-on-primary text-label-sm font-label transition-colors duration-state-change'
+              : 'policy-btn px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface text-label-sm font-label transition-colors duration-state-change';
+          });
+          var caption = document.getElementById('policy-caption');
+          if (caption) caption.textContent = 'Dec 2026 Payday Cycle · ' + policy + ' Policy v1.2';
+        });
+      });
+
+      document.querySelectorAll('.rail-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          var filter = chip.getAttribute('data-filter');
+          document.querySelectorAll('.rail-chip').forEach(function (c) {
+            var active = c === chip;
+            c.setAttribute('aria-pressed', active ? 'true' : 'false');
+            c.className = active
+              ? 'rail-chip px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary text-label-sm font-label'
+              : 'rail-chip px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant hover:text-light-on-surface text-label-sm font-label';
+          });
+          document.querySelectorAll('.tx-row').forEach(function (row) {
+            var rail = row.getAttribute('data-rail');
+            row.style.display = (filter === 'all' || rail === filter) ? 'flex' : 'none';
+          });
+        });
+      });
+
+      var searchInput = document.getElementById('trace-search');
+      if (searchInput) {
+        searchInput.addEventListener('input', function () {
+          var q = searchInput.value.toLowerCase();
+          document.querySelectorAll('.tx-row').forEach(function (row) {
+            row.style.display = row.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+          });
+        });
+      }
+
+      var traceModal = document.getElementById('trace-modal');
+      document.querySelectorAll('.tx-row').forEach(function (row) {
+        row.addEventListener('click', function () {
+          document.getElementById('trace-modal-desc').textContent = row.getAttribute('data-tx-id') + ' · ' + policy + ' Policy v1.2';
+          document.getElementById('trace-merchant').textContent = row.getAttribute('data-merchant') + ' · ' + row.getAttribute('data-amount');
+          document.getElementById('trace-source').textContent = row.getAttribute('data-source');
+          document.getElementById('trace-hop').textContent = row.getAttribute('data-hop');
+          if (traceModal && traceModal.showModal) traceModal.showModal();
+        });
+      });
+
+      ['close-trace-modal', 'close-trace-footer'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && traceModal) el.addEventListener('click', function () { traceModal.close(); });
+      });
+
+      var ksModal = document.getElementById('killswitch-modal');
+      var openKs = document.getElementById('open-killswitch');
+      if (openKs && ksModal) openKs.addEventListener('click', function () { ksModal.showModal(); });
+      var cancelKs = document.getElementById('cancel-killswitch');
+      if (cancelKs && ksModal) cancelKs.addEventListener('click', function () { ksModal.close(); });
+      var confirmKs = document.getElementById('confirm-killswitch');
+      if (confirmKs && ksModal) confirmKs.addEventListener('click', function () { ksModal.close(); });
+    })();
+  </script>
+
+
+</body></html>

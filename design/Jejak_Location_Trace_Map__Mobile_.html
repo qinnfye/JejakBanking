@@ -1,0 +1,314 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jejak — Malaysia Location Trace Map (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ef521b9b20bcf7c9===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#0D9488',
+        'success': '#006A61',
+        'warning': '#A23F13',
+        'light-primary': '#00288E',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1E40AF',
+        'light-on-primary-container': '#A8B8FF',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#86F2E4',
+        'light-on-secondary-container': '#006F66',
+        'light-tertiary': '#611E00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#872D00',
+        'light-on-tertiary-container': '#FFA583',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FBF9F4',
+        'light-on-background': '#1B1C19',
+        'light-surface': '#FBF9F4',
+        'light-surface-dim': '#DBDAD5',
+        'light-surface-bright': '#FBF9F4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F3EE',
+        'light-surface-container': '#F0EEE9',
+        'light-surface-container-high': '#EAE8E3',
+        'light-surface-container-highest': '#E4E2DD',
+        'light-on-surface': '#1B1C19',
+        'light-surface-variant': '#E1E1F2',
+        'light-on-surface-variant': '#444653',
+        'light-outline': '#757684',
+        'light-outline-variant': '#C4C5D5',
+        'light-inverse-surface': '#30312E',
+        'light-inverse-on-surface': '#F2F1EC',
+        'light-inverse-primary': '#B8C4FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B8C4FF',
+        'dark-on-primary': '#002584',
+        'dark-primary-container': '#1E40AF',
+        'dark-on-primary-container': '#A8B8FF',
+        'dark-secondary': '#6BD8CB',
+        'dark-on-secondary': '#003732',
+        'dark-secondary-container': '#29A195',
+        'dark-on-secondary-container': '#001D1A',
+        'dark-tertiary': '#FFB59A',
+        'dark-on-tertiary': '#5A1B00',
+        'dark-tertiary-container': '#872D00',
+        'dark-on-tertiary-container': '#FFA583',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131411',
+        'dark-on-background': '#E4E2DD',
+        'dark-surface': '#131411',
+        'dark-surface-dim': '#131411',
+        'dark-surface-bright': '#393936',
+        'dark-surface-container-lowest': '#0E0E0C',
+        'dark-surface-container-low': '#1B1C19',
+        'dark-surface-container': '#1F201D',
+        'dark-surface-container-high': '#2A2A27',
+        'dark-surface-container-highest': '#353532',
+        'dark-on-surface': '#E4E2DD',
+        'dark-surface-variant': '#444653',
+        'dark-on-surface-variant': '#C4C5D5',
+        'dark-outline': '#8E909F',
+        'dark-outline-variant': '#444653',
+        'dark-inverse-surface': '#E4E2DD',
+        'dark-inverse-on-surface': '#30312E',
+        'dark-inverse-primary': '#3755C3',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Outfit"', 'sans-serif'],
+        'label': ['"Outfit"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&amp;family=Outfit:wght@400;500;600&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased selection:bg-light-secondary-container selection:text-light-on-secondary-container">
+  <div class="relative min-h-screen overflow-x-hidden pb-24">
+    <!-- Subtle daylight atmospheric refraction layer for glassmorphism -->
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div class="absolute -top-16 -left-16 w-64 h-64 rounded-full bg-light-primary/10 blur-3xl"></div>
+      <div class="absolute top-1/3 -right-16 w-64 h-64 rounded-full bg-light-secondary/10 blur-3xl"></div>
+    </div>
+
+    <!-- Sticky Frosted Mobile Header (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-light-surface/80 backdrop-blur-2xl border-b border-light-outline-variant/50 px-gutter-md py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm shrink-0">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">route</span>
+        </div>
+        <div>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Jejak</span>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Aisyah · Geo-Trace</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- COMPONENT: chip-with-icon -->
+        <button id="m-gps-toggle" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container shrink-0">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">my_location</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">GPS On</span>
+        </button>
+
+        <!-- COMPONENT: button-destructive -->
+        <button id="m-open-killswitch" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" type="button" class="inline-flex items-center justify-center gap-1 px-3 py-1.5 rounded-full bg-light-error text-light-on-error shadow-sm shrink-0">
+          <span class="material-symbols-outlined text-body-md" aria-hidden="true">shield_lock</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">997</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+      <!-- Page Title & Live Location Strip -->
+      <section class="flex flex-col gap-1">
+        <h1 data-design-text-token="headline-lg-mobile" class="font-headline text-headline-lg-mobile text-light-on-surface">Malaysia Location Trace</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Connected: Subang Jaya SS15 (3.0738° N, 101.5883° E)</p>
+      </section>
+
+      <!-- Mobile Malaysia Map Card -->
+      <section class="p-3 rounded-md bg-light-surface-container-lowest/75 backdrop-blur-xl border border-light-outline-variant/50 shadow-sm flex flex-col gap-2">
+        <div class="relative w-full rounded-sm bg-light-surface-container-low/90 border border-light-outline-variant/40 overflow-hidden p-2">
+          <svg viewBox="0 0 420 260" class="w-full h-auto block" role="img" aria-label="Malaysia map showing your live location in Subang Jaya connected to transaction pins">
+            <!-- Peninsular Malaysia -->
+            <path d="M55,35 L78,28 L100,40 L118,75 L135,125 L155,170 L162,198 L145,205 L118,175 L92,138 L70,92 L50,58 Z" class="fill-light-surface-container-lowest stroke-light-outline-variant" stroke-width="1.5"></path>
+            <!-- East Malaysia -->
+            <path d="M225,185 L265,168 L315,145 L358,105 L392,90 L402,115 L372,145 L322,175 L265,205 L230,202 Z" class="fill-light-surface-container-lowest stroke-light-outline-variant" stroke-width="1.5"></path>
+
+            <!-- Connection Arcs -->
+            <path d="M102,135 Q118,118 122,126" fill="none" class="stroke-light-primary" stroke-width="2"></path>
+            <path d="M102,135 Q128,98 120,66" fill="none" class="stroke-light-error" stroke-width="2" stroke-dasharray="4 3"></path>
+            <path d="M102,135 Q180,145 258,186" fill="none" class="stroke-light-primary/60" stroke-width="1.5" stroke-dasharray="3 3"></path>
+
+            <!-- User Live Pin -->
+            <g class="m-map-pin" data-title="Your Location (Subang Jaya SS15)" data-meta="3.0738° N, 101.5883° E · GPS Active">
+              <circle cx="102" cy="135" r="11" class="fill-light-secondary/20"></circle>
+              <circle cx="102" cy="135" r="5" class="fill-light-secondary stroke-light-on-secondary" stroke-width="1.5"></circle>
+              <text x="58" y="152" class="fill-light-on-surface font-label text-label-sm">You</text>
+            </g>
+
+            <!-- Kota Bharu Alert Pin -->
+            <g class="m-map-pin" data-title="Kota Bharu ATM Inquiry (Alert)" data-meta="442 km away · Outside Klang Valley">
+              <circle cx="120" cy="66" r="10" class="fill-light-error/20"></circle>
+              <circle cx="120" cy="66" r="5" class="fill-light-error stroke-light-on-error" stroke-width="1.5"></circle>
+              <text x="130" y="68" class="fill-light-error font-label text-label-sm">Kota Bharu</text>
+            </g>
+
+            <!-- KL Pin -->
+            <g class="m-map-pin" data-title="Pelita KLCC (DuitNow QR)" data-meta="16.4 km away · Matched GPS">
+              <circle cx="122" cy="126" r="4.5" class="fill-light-primary stroke-light-on-primary" stroke-width="1.5"></circle>
+              <text x="130" y="130" class="fill-light-on-surface font-label text-label-sm">KL</text>
+            </g>
+
+            <!-- Kuching Pin -->
+            <g class="m-map-pin" data-title="Encik Ahmad (Kuching)" data-meta="975 km · Trusted Recipient">
+              <circle cx="258" cy="186" r="4.5" class="fill-light-primary stroke-light-on-primary" stroke-width="1.5"></circle>
+              <text x="266" y="182" class="fill-light-on-surface font-label text-label-sm">Kuching</text>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Active Alert & Selected Pin Card -->
+      <section class="p-gutter-md rounded-md bg-light-surface-container-lowest/75 backdrop-blur-xl border border-light-error/30 shadow-sm flex flex-col gap-2">
+        <div class="flex items-center justify-between gap-2">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-light-error-container text-light-on-error-container">Distance Alert</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant">#JJK-88419</span>
+        </div>
+        <h2 id="m-pin-title" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Kota Bharu ATM Inquiry</h2>
+        <p id="m-pin-meta" data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">442 km from your Subang Jaya GPS · Outside Klang Valley</p>
+        <div class="flex items-center gap-2 pt-2">
+          <button id="m-freeze-btn" type="button" class="flex-1 px-4 py-2 rounded-full bg-light-error text-light-on-error">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Freeze via 997</span>
+          </button>
+          <button type="button" class="px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">It was me</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Frosted Glass Navigation Bar -->
+    <nav aria-label="Mobile Navigation" class="fixed bottom-0 inset-x-0 z-30 bg-light-surface/85 backdrop-blur-2xl border-t border-light-outline-variant/50 px-gutter-md py-2 flex items-center justify-around">
+      <a href="#flow" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">hub</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Flow</span>
+      </a>
+      <a href="#map" class="flex flex-col items-center gap-0.5 text-light-primary">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Map</span>
+      </a>
+      <button type="button" class="w-12 h-12 -mt-6 rounded-full bg-light-primary text-light-on-primary shadow-md flex items-center justify-center" aria-label="Scan DuitNow QR">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">qr_code_scanner</span>
+      </button>
+      <a href="#ledger" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">receipt_long</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Ledger</span>
+      </a>
+      <a href="#consents" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">verified_user</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Consent</span>
+      </a>
+    </nav>
+
+    <!-- Mobile 997 Kill-Switch Modal -->
+    <dialog id="m-ks-modal" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="m-ks-title" class="w-full max-w-sm rounded-md bg-light-surface-container-lowest/95 backdrop-blur-2xl border border-light-error/30 p-gutter-md shadow-xl text-light-on-surface backdrop:bg-light-scrim/50">
+      <h2 id="m-ks-title" data-design-text-token="title-md" class="font-title text-title-md text-light-error mb-2">Activate Kill-Switch (997)?</h2>
+      <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface mb-4">Freezes outgoing transfers and blocks the Kota Bharu ATM terminal immediately.</p>
+      <div class="flex justify-end gap-2">
+        <button id="m-cancel-ks" type="button" class="px-4 py-2 rounded-full bg-light-surface-container-low text-light-on-surface">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel</span>
+        </button>
+        <button id="m-confirm-ks" type="button" class="px-4 py-2 rounded-full bg-light-error text-light-on-error">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Freeze Now</span>
+        </button>
+      </div>
+    </dialog>
+  </div>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.m-map-pin').forEach(function (pin) {
+        pin.addEventListener('click', function () {
+          document.getElementById('m-pin-title').textContent = pin.getAttribute('data-title');
+          document.getElementById('m-pin-meta').textContent = pin.getAttribute('data-meta');
+        });
+      });
+      var mKs = document.getElementById('m-ks-modal');
+      ['m-open-killswitch', 'm-freeze-btn'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && mKs) el.addEventListener('click', function () { mKs.showModal(); });
+      });
+      ['m-cancel-ks', 'm-confirm-ks'].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && mKs) el.addEventListener('click', function () { mKs.close(); });
+      });
+    })();
+  </script>
+
+
+</body></html>

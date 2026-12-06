@@ -1,0 +1,6 @@
+{
+  "name": "Jejak — Traceable Banking",
+  "description": "Every ringgit traced across your Pockets, DuitNow QR, linked Open Finance accounts, and Malaysia Geo-Trace Map.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
