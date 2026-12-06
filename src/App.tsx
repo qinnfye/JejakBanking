@@ -1,28 +1,22 @@
-import { useEffect, useMemo, useState } from 'react';
-import { User, onAuthStateChanged } from 'firebase/auth';
+import { useMemo, useState } from 'react';
 import {
   AppScreen,
-  ConsentItem,
   INITIAL_MAP_PINS,
   Language,
   MapPinItem,
-  PocketItem,
   TracingPolicy,
   TransactionItem,
 } from './data/jejakData';
 import {
-  UserProfileDoc,
-  auth,
-  importArchiveTransactions,
-  initializeUserAccountIfNeeded,
-  recallTransactionDoc,
-  recordDuitNowPayment,
-  signInWithGoogle,
-  signOutJejak,
-  subscribeUserWorkspace,
-  toggleConsentStatusDoc,
-  updateUserPreferences,
-} from './firebase';
+  SessionUser,
+  UserWorkspaceData,
+  createDefaultWorkspace,
+  loadWorkspace,
+  saveWorkspace,
+  signInAccount,
+  signUpAccount,
+  startDemoSession,
+} from './services/authStorage';
 import { LoginView } from './components/LoginView';
 import { AppShell } from './components/AppShell';
 import { MoneyTrackerView } from './components/MoneyTrackerView';
@@ -36,19 +30,11 @@ import {
 } from './components/Modals';
 
 export default function App() {
-  const [authReady, setAuthReady] = useState(false);
-  const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
-  const [initializingAccount, setInitializingAccount] = useState(false);
-  const [asyncError, setAsyncError] = useState<Error | null>(null);
-
+  const [sessionUser, setSessionUser] = useState<SessionUser | null>(null);
+  const [workspace, setWorkspace] = useState<UserWorkspaceData>(() => createDefaultWorkspace());
   const [screen, setScreen] = useState<Exclude<AppScreen, 'login'>>('tracker');
-  const [localLang, setLocalLang] = useState<Language>('en');
-  const [localFrozen, setLocalFrozen] = useState<boolean>(false);
-
-  const [profile, setProfile] = useState<UserProfileDoc | null>(null);
-  const [pockets, setPockets] = useState<PocketItem[]>([]);
-  const [transactions, setTransactions] = useState<TransactionItem[]>([]);
-  const [consents, setConsents] = useState<ConsentItem[]>([]);
+  const [preAuthLang, setPreAuthLang] = useState<Language>('en');
+  const [preAuthFrozen, setPreAuthFrozen] = useState<boolean>(false);
 
   const [selectedPinId, setSelectedPinId] = useState<string>('pin-kb');
 
@@ -60,56 +46,66 @@ export default function App() {
   const [qrDefaultPocket, setQrDefaultPocket] = useState<string | undefined>(undefined);
   const [consentsModalOpen, setConsentsModalOpen] = useState<boolean>(false);
 
-  // Throw async Firestore errors to React ErrorBoundary
-  if (asyncError) {
-    throw asyncError;
-  }
+  const lang: Language = sessionUser ? workspace.lang : preAuthLang;
+  const isFrozen: boolean = sessionUser ? workspace.isFrozen : preAuthFrozen;
+  const policy: TracingPolicy = workspace.policy;
+  const gpsEnabled: boolean = workspace.gpsEnabled;
 
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (user) => {
-      setFirebaseUser(user);
-      if (user) {
-        setInitializingAccount(true);
-        try {
-          await initializeUserAccountIfNeeded(user);
-        } catch (err) {
-          setAsyncError(err instanceof Error ? err : new Error(String(err)));
-        } finally {
-          setInitializingAccount(false);
-          setAuthReady(true);
-        }
-      } else {
-        setProfile(null);
-        setPockets([]);
-        setTransactions([]);
-        setConsents([]);
-        setAuthReady(true);
+  const updateWorkspace = (updater: (prev: UserWorkspaceData) => UserWorkspaceData) => {
+    setWorkspace((prev) => {
+      const next = updater(prev);
+      if (sessionUser) {
+        saveWorkspace(sessionUser.id, next);
       }
+      return next;
     });
-    return unsubscribe;
-  }, []);
+  };
 
-  const uid = firebaseUser?.uid;
+  const enterAuthenticatedSession = (user: SessionUser) => {
+    const loaded = loadWorkspace(user.id);
+    const merged: UserWorkspaceData = {
+      ...loaded,
+      lang: preAuthLang,
+      isFrozen: loaded.isFrozen || preAuthFrozen,
+    };
+    saveWorkspace(user.id, merged);
+    setSessionUser(user);
+    setWorkspace(merged);
+    setScreen('tracker');
+    window.scrollTo({ top: 0 });
+  };
 
-  useEffect(() => {
-    if (!authReady || !uid || initializingAccount) return;
-    const unsubscribe = subscribeUserWorkspace(uid, {
-      onProfile: (p) => setProfile(p),
-      onPockets: (list) => setPockets(list),
-      onTransactions: (list) => setTransactions(list),
-      onConsents: (list) => setConsents(list),
-      onError: (err) => setAsyncError(err),
-    });
-    return unsubscribe;
-  }, [authReady, uid, initializingAccount]);
+  const handleSignIn = async (params: { email: string; password: string }) => {
+    const user = await signInAccount(params);
+    enterAuthenticatedSession(user);
+  };
 
-  const lang: Language = profile?.lang ?? localLang;
-  const policy: TracingPolicy = profile?.policy ?? 'FIFO';
-  const gpsEnabled: boolean = profile?.gpsEnabled ?? true;
-  const isFrozen: boolean = profile?.isFrozen ?? localFrozen;
+  const handleSignUp = async (params: {
+    displayName: string;
+    email: string;
+    password: string;
+    securityPhrase: string;
+  }) => {
+    const user = await signUpAccount(params);
+    enterAuthenticatedSession(user);
+  };
+
+  const handleDemoSignIn = () => {
+    const user = startDemoSession();
+    enterAuthenticatedSession(user);
+  };
+
+  const handleSignOut = () => {
+    setPreAuthLang(workspace.lang);
+    setPreAuthFrozen(workspace.isFrozen);
+    setSessionUser(null);
+    setSelectedTx(null);
+    setScreen('tracker');
+    window.scrollTo({ top: 0 });
+  };
 
   const mapPins: MapPinItem[] = useMemo(() => {
-    const verifiedSet = new Set(profile?.verifiedPins ?? []);
+    const verifiedSet = new Set(workspace.verifiedPins);
     return INITIAL_MAP_PINS.map((pin) =>
       verifiedSet.has(pin.id)
         ? {
@@ -120,36 +116,22 @@ export default function App() {
           }
         : pin
     );
-  }, [profile?.verifiedPins]);
+  }, [workspace.verifiedPins]);
 
-  const toggleLang = async () => {
+  const toggleLang = () => {
     const next: Language = lang === 'en' ? 'bm' : 'en';
-    setLocalLang(next);
-    if (uid) {
-      try {
-        await updateUserPreferences(uid, { lang: next });
-      } catch (err) {
-        setAsyncError(err instanceof Error ? err : new Error(String(err)));
-      }
+    setPreAuthLang(next);
+    if (sessionUser) {
+      updateWorkspace((prev) => ({ ...prev, lang: next }));
     }
   };
 
-  const handleChangePolicy = async (nextPolicy: TracingPolicy) => {
-    if (!uid) return;
-    try {
-      await updateUserPreferences(uid, { policy: nextPolicy });
-    } catch (err) {
-      setAsyncError(err instanceof Error ? err : new Error(String(err)));
-    }
+  const handleChangePolicy = (nextPolicy: TracingPolicy) => {
+    updateWorkspace((prev) => ({ ...prev, policy: nextPolicy }));
   };
 
-  const handleToggleGps = async () => {
-    if (!uid) return;
-    try {
-      await updateUserPreferences(uid, { gpsEnabled: !gpsEnabled });
-    } catch (err) {
-      setAsyncError(err instanceof Error ? err : new Error(String(err)));
-    }
+  const handleToggleGps = () => {
+    updateWorkspace((prev) => ({ ...prev, gpsEnabled: !prev.gpsEnabled }));
   };
 
   const handleNavigate = (nextScreen: Exclude<AppScreen, 'login'>, sectionId?: string) => {
@@ -169,104 +151,95 @@ export default function App() {
     setKillSwitchOpen(true);
   };
 
-  const handleConfirmFreeze = async () => {
-    setLocalFrozen(true);
+  const handleConfirmFreeze = () => {
+    setPreAuthFrozen(true);
     setKillSwitchOpen(false);
-    if (uid) {
-      try {
-        await updateUserPreferences(uid, { isFrozen: true });
-      } catch (err) {
-        setAsyncError(err instanceof Error ? err : new Error(String(err)));
-      }
+    if (sessionUser) {
+      updateWorkspace((prev) => ({ ...prev, isFrozen: true }));
     }
   };
 
-  const handleLiftFreeze = async () => {
-    setLocalFrozen(false);
+  const handleLiftFreeze = () => {
+    setPreAuthFrozen(false);
     setKillSwitchOpen(false);
-    if (uid) {
-      try {
-        await updateUserPreferences(uid, { isFrozen: false });
-      } catch (err) {
-        setAsyncError(err instanceof Error ? err : new Error(String(err)));
-      }
+    if (sessionUser) {
+      updateWorkspace((prev) => ({ ...prev, isFrozen: false }));
     }
   };
 
-  const handleRecallTransfer = async (txId: string) => {
-    if (!uid) return;
-    try {
-      await recallTransactionDoc(uid, txId);
-      setSelectedTx((prev) => (prev && prev.id === txId ? { ...prev, recalled: true } : prev));
-    } catch (err) {
-      setAsyncError(err instanceof Error ? err : new Error(String(err)));
-    }
+  const handleRecallTransfer = (txId: string) => {
+    updateWorkspace((prev) => ({
+      ...prev,
+      transactions: prev.transactions.map((tx) =>
+        tx.id === txId ? { ...tx, recalled: true } : tx
+      ),
+    }));
+    setSelectedTx((prev) => (prev && prev.id === txId ? { ...prev, recalled: true } : prev));
   };
 
-  const handleDuitNowPayment = async (merchant: string, amount: number, pocketName: string) => {
-    if (!uid) return;
-    const pocket = pockets.find((p) => p.name === pocketName);
-    if (!pocket) return;
-    try {
-      await recordDuitNowPayment(uid, pocket, merchant, amount);
-      setQrModalOpen(false);
-    } catch (err) {
-      setAsyncError(err instanceof Error ? err : new Error(String(err)));
-    }
+  const handleDuitNowPayment = (merchant: string, amount: number, pocketName: string) => {
+    const randSuffix = Math.floor(88500 + Math.random() * 1400);
+    const txId = `#JJK-2026-${randSuffix}`;
+    const shortId = `#JJK-${randSuffix}`;
+    const timeLabel = new Date().toLocaleTimeString('en-MY', {
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+
+    const newTx: TransactionItem = {
+      id: txId,
+      shortId,
+      merchant,
+      amount: -Math.abs(amount),
+      rail: 'DuitNow QR',
+      historyRail: 'DuitNow QR',
+      pocket: pocketName,
+      shortPocket: pocketName.split(' ')[0],
+      dateGroup: 'Today · 5 Dec 2026',
+      dateLabel: '5 Dec',
+      timeLabel,
+      cycle: 'December 2026',
+      icon: 'qr_code_2',
+      sourceFifo: `Grab Driver Payout (2 Dec) → ${pocketName}`,
+      sourceProRata: `68% Grab Payout + 32% Lalamove → ${pocketName}`,
+      hop: `DuitNow QR · RPP-${randSuffix} (Settled · GPS Matched)`,
+      geoPinId: 'pin-kl',
+    };
+
+    updateWorkspace((prev) => ({
+      ...prev,
+      pockets: prev.pockets.map((p) =>
+        p.name === pocketName
+          ? { ...p, balance: Math.max(0, Number((p.balance - amount).toFixed(2))) }
+          : p
+      ),
+      transactions: [newTx, ...prev.transactions],
+    }));
+
+    setQrModalOpen(false);
   };
 
-  const handleToggleConsent = async (consentId: string) => {
-    if (!uid) return;
-    const consent = consents.find((c) => c.id === consentId);
-    if (!consent) return;
-    try {
-      await toggleConsentStatusDoc(uid, consent);
-    } catch (err) {
-      setAsyncError(err instanceof Error ? err : new Error(String(err)));
-    }
+  const handleToggleConsent = (consentId: string) => {
+    updateWorkspace((prev) => ({
+      ...prev,
+      consents: prev.consents.map((c) =>
+        c.id === consentId
+          ? { ...c, status: c.status === 'Active' ? 'Paused' : 'Active' }
+          : c
+      ),
+    }));
   };
 
-  const handleConfirmWasMe = async (pinId: string) => {
-    if (!uid) return;
-    const current = profile?.verifiedPins ?? [];
-    if (current.includes(pinId)) return;
-    try {
-      await updateUserPreferences(uid, { verifiedPins: [...current, pinId] });
-    } catch (err) {
-      setAsyncError(err instanceof Error ? err : new Error(String(err)));
-    }
+  const handleConfirmWasMe = (pinId: string) => {
+    updateWorkspace((prev) => {
+      if (prev.verifiedPins.includes(pinId)) return prev;
+      return { ...prev, verifiedPins: [...prev.verifiedPins, pinId] };
+    });
   };
-
-  const handleImportArchive = async () => {
-    if (!uid) return;
-    const existingIds = new Set(transactions.map((tx) => tx.id));
-    try {
-      await importArchiveTransactions(uid, existingIds);
-    } catch (err) {
-      setAsyncError(err instanceof Error ? err : new Error(String(err)));
-    }
-  };
-
-  if (!authReady) {
-    return (
-      <div className="min-h-screen bg-light-background text-light-on-surface flex items-center justify-center p-6">
-        <div className="flex flex-col items-center gap-3">
-          <div className="w-10 h-10 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm">
-            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-              route
-            </span>
-          </div>
-          <p className="font-label text-label-lg text-light-on-surface-variant">
-            Verifying Jejak ledger session...
-          </p>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <>
-      {!firebaseUser ? (
+      {!sessionUser ? (
         <LoginView
           lang={lang}
           onToggleLang={toggleLang}
@@ -275,19 +248,16 @@ export default function App() {
               'This immediately freezes outgoing DuitNow transfers and opens a 997 NSRC case before you sign in.'
             )
           }
-          onGoogleSignIn={async () => {
-            await signInWithGoogle();
-            setScreen('tracker');
-            window.scrollTo({ top: 0 });
-          }}
-          isLoadingAuth={initializingAccount}
+          onSignIn={handleSignIn}
+          onSignUp={handleSignUp}
+          onDemoSignIn={handleDemoSignIn}
           isFrozen={isFrozen}
-          onResetFreeze={() => setLocalFrozen(false)}
+          onResetFreeze={() => setPreAuthFrozen(false)}
         />
       ) : (
         <AppShell
           activeScreen={screen}
-          userDisplayName={profile?.displayName || firebaseUser.displayName || 'Aisyah Binti Ahmad'}
+          userDisplayName={sessionUser.displayName}
           onNavigate={handleNavigate}
           lang={lang}
           onToggleLang={toggleLang}
@@ -302,10 +272,7 @@ export default function App() {
             setQrDefaultPocket(undefined);
             setQrModalOpen(true);
           }}
-          onSignOut={async () => {
-            await signOutJejak();
-            setScreen('tracker');
-          }}
+          onSignOut={handleSignOut}
           isFrozen={isFrozen}
           gpsEnabled={gpsEnabled}
           onToggleGps={handleToggleGps}
@@ -315,9 +282,9 @@ export default function App() {
               lang={lang}
               policy={policy}
               onChangePolicy={handleChangePolicy}
-              pockets={pockets}
-              transactions={transactions}
-              consents={consents}
+              pockets={workspace.pockets}
+              transactions={workspace.transactions}
+              consents={workspace.consents}
               onSelectTransaction={setSelectedTx}
               onOpenQrScanner={(pocket) => {
                 setQrDefaultPocket(pocket);
@@ -332,9 +299,8 @@ export default function App() {
             <TransactionHistoryView
               lang={lang}
               policy={policy}
-              transactions={transactions}
+              transactions={workspace.transactions}
               onSelectTransaction={setSelectedTx}
-              onImportArchive={handleImportArchive}
             />
           )}
 
@@ -381,7 +347,7 @@ export default function App() {
       <DuitNowQrModal
         open={qrModalOpen}
         isFrozen={isFrozen}
-        pockets={pockets}
+        pockets={workspace.pockets}
         defaultPocket={qrDefaultPocket}
         onClose={() => setQrModalOpen(false)}
         onSubmitPayment={handleDuitNowPayment}
@@ -390,7 +356,7 @@ export default function App() {
 
       <ManageConsentsModal
         open={consentsModalOpen}
-        consents={consents}
+        consents={workspace.consents}
         onClose={() => setConsentsModalOpen(false)}
         onToggleConsent={handleToggleConsent}
       />

@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
   BillingCycle,
-  INITIAL_TRANSACTIONS,
   Language,
   TracingPolicy,
   TransactionItem,
@@ -14,7 +13,6 @@ interface TransactionHistoryViewProps {
   policy: TracingPolicy;
   transactions: TransactionItem[];
   onSelectTransaction: (tx: TransactionItem) => void;
-  onImportArchive: () => Promise<void>;
 }
 
 type HistoryFilter = 'all' | 'Inflow' | 'DuitNow QR' | 'E-Wallet' | 'Transfer';
@@ -24,18 +22,11 @@ export const TransactionHistoryView: React.FC<TransactionHistoryViewProps> = ({
   policy,
   transactions,
   onSelectTransaction,
-  onImportArchive,
 }) => {
   const t = TRANSLATIONS[lang];
   const [cycle, setCycle] = useState<BillingCycle>('December 2026');
   const [searchQuery, setSearchQuery] = useState('');
   const [filter, setFilter] = useState<HistoryFilter>('all');
-  const [importing, setImporting] = useState(false);
-
-  const hasMissingSampleDocs = useMemo(() => {
-    const currentIds = new Set(transactions.map((tx) => tx.id));
-    return INITIAL_TRANSACTIONS.some((tx) => !currentIds.has(tx.id));
-  }, [transactions]);
 
   const cycleTransactions = useMemo(
     () => transactions.filter((tx) => tx.cycle === cycle),
@@ -88,15 +79,6 @@ export const TransactionHistoryView: React.FC<TransactionHistoryViewProps> = ({
     return groups;
   }, [filteredTransactions]);
 
-  const handleImport = async () => {
-    setImporting(true);
-    try {
-      await onImportArchive();
-    } finally {
-      setImporting(false);
-    }
-  };
-
   return (
     <main
       id="history"
@@ -116,16 +98,6 @@ export const TransactionHistoryView: React.FC<TransactionHistoryViewProps> = ({
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-gutter-sm">
-            {hasMissingSampleDocs && (
-              <button
-                type="button"
-                disabled={importing}
-                onClick={handleImport}
-                className="px-3.5 py-2 rounded-full bg-light-surface-container-lowest/80 border border-light-outline-variant/60 text-light-primary font-label text-label-sm hover:bg-light-surface-container-lowest transition-colors cursor-pointer disabled:opacity-60"
-              >
-                {importing ? 'Importing Q4 Archive...' : 'Load Full Q4 Sample Ledger'}
-              </button>
-            )}
             <select
               aria-label="Select billing cycle"
               value={cycle}
@@ -245,30 +217,18 @@ export const TransactionHistoryView: React.FC<TransactionHistoryViewProps> = ({
             <p className="font-body text-body-md text-light-on-surface-variant">
               No movements found in {cycle} for your current filter.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-2 mt-1">
-              {hasMissingSampleDocs && cycleTransactions.length === 0 && (
-                <button
-                  type="button"
-                  disabled={importing}
-                  onClick={handleImport}
-                  className="px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm cursor-pointer disabled:opacity-60"
-                >
-                  {importing ? 'Loading...' : 'Load Q4 Sample Statements'}
-                </button>
-              )}
-              {(searchQuery || filter !== 'all') && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSearchQuery('');
-                    setFilter('all');
-                  }}
-                  className="px-4 py-1.5 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-sm hover:bg-light-surface-container cursor-pointer"
-                >
-                  Clear filters
-                </button>
-              )}
-            </div>
+            {(searchQuery || filter !== 'all') && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setFilter('all');
+                }}
+                className="px-4 py-1.5 rounded-full bg-light-surface-container-low text-light-primary font-label text-label-sm hover:bg-light-surface-container cursor-pointer mt-1"
+              >
+                Clear filters
+              </button>
+            )}
           </div>
         ) : (
           groupedTransactions.map((group) => (
